@@ -1,0 +1,99 @@
+{
+  "train_n": 864,
+  "test_n": 180,
+  "training": "1997–2020 (atributos defasados desde 1996)",
+  "test": "2021–2025",
+  "model": {
+    "n": 180,
+    "mae": 0.8773390915770035,
+    "rmse": 1.0836887313205972,
+    "within_1c": 67.22222222222223
+  },
+  "baseline": {
+    "n": 180,
+    "mae": 0.87394311692592,
+    "rmse": 1.0963413593053928,
+    "within_1c": 63.33333333333333
+  },
+  "cities": {
+    "bebedouro": {
+      "model": {
+        "n": 60,
+        "mae": 0.8743135978190194,
+        "rmse": 1.0793162267776566,
+        "within_1c": 68.33333333333333
+      },
+      "baseline": {
+        "n": 60,
+        "mae": 0.879874244398538,
+        "rmse": 1.1083033377279747,
+        "within_1c": 63.33333333333333
+      }
+    },
+    "pitangueiras": {
+      "model": {
+        "n": 60,
+        "mae": 0.8997991020739,
+        "rmse": 1.092263431800292,
+        "within_1c": 66.66666666666666
+      },
+      "baseline": {
+        "n": 60,
+        "mae": 0.8689500169500505,
+        "rmse": 1.0925997810582668,
+        "within_1c": 65.0
+      }
+    },
+    "jaboticabal": {
+      "model": {
+        "n": 60,
+        "mae": 0.8579045748380909,
+        "rmse": 1.079435443803856,
+        "within_1c": 66.66666666666666
+      },
+      "baseline": {
+        "n": 60,
+        "mae": 0.8730050894291718,
+        "rmse": 1.0880177197009464,
+        "within_1c": 61.66666666666667
+      }
+    }
+  },
+  "source": {
+    "bebedouro": {
+      "dates": 11250,
+      "last_valid": "2026-10-13",
+      "sha256": "3d67c8a80b21273d5082086f1dc15400517bd6dd36bbe37dffc49713c03e0646"
+    },
+    "pitangueiras": {
+      "dates": 11250,
+      "last_valid": "2026-10-13",
+      "sha256": "0b2b260acf86219f1b6ef0fe3b59eaf8d5925868390bd4517a011b6e111697db"
+    },
+    "jaboticabal": {
+      "dates": 11250,
+      "last_valid": "2026-10-13",
+      "sha256": "9623987aac7f34d5ce741cad31ebb8a4d0a6a40b1c3404714e06af3f5d9ecd5d"
+    }
+  },
+  "parameters": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "criterion": "squared_error",
+    "max_depth": 6,
+    "max_features": 1.0,
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 5,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 100,
+    "n_jobs": 1,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  }
+}

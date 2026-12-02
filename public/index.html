@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Consulte a previsão do tempo e compare o histórico mensal de temperatura e chuva de localidades agrícolas."
+    />
+    <title>AgroClima · Tempo e histórico</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f4038'/%3E%3Cpath d='M7 23V16M15 23V10M23 23V6' stroke='%23d6ee88' stroke-width='4'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#">▥ AgroClima<span>OBSERVATÓRIO DO TEMPO</span></a
+      ><span class="topnote">Interior de São Paulo · Consulta agrícola</span>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <p class="eyebrow">PREVISÃO & HISTÓRICO</p>
+          <h1>O tempo, em perspectiva.</h1>
+          <p>Consulte os próximos dias e descubra os padrões de cada mês.</p>
+        </div>
+        <div class="controls">
+          <label for="city">Localidade</label
+          ><select id="city">
+            <option value="bebedouro">Bebedouro, SP</option>
+            <option value="pitangueiras">Pitangueiras, SP</option>
+            <option value="jaboticabal">Jaboticabal, SP</option>
+          </select>
+        </div>
+      </section>
+      <section class="forecast">
+        <div class="sectionhead">
+          <div>
+            <p class="eyebrow">01 / PRÓXIMOS DIAS</p>
+            <h2>Previsão de 7 dias</h2>
+          </div>
+          <button id="refresh" type="button">Atualizar dados ↻</button>
+        </div>
+        <p id="forecastStatus" class="status" role="status">
+          Consultando a previsão…
+        </p>
+        <div id="days" class="days"></div>
+        <p class="small">
+          Horários locais · America/Sao_Paulo · Previsões sujeitas a
+          atualização.
+        </p>
+      </section>
+      <section class="history">
+        <div class="sectionhead">
+          <div>
+            <p class="eyebrow">02 / OLHAR PARA O PASSADO</p>
+            <h2>Como os meses se comportaram?</h2>
+            <p class="muted">
+              Compare 2026 ou anos anteriores com a referência fixa de
+              1996–2025.
+            </p>
+          </div>
+          <div class="controls">
+            <label for="year">Ano em destaque</label
+            ><select id="year">
+              <option selected>2026</option>
+              <option >2025</option>
+              <option >2024</option>
+              <option >2023</option>
+              <option >2022</option>
+              <option >2021</option>
+              <option >2020</option>
+              <option >2019</option>
+              <option >2018</option>
+              <option >2017</option>
+              <option >2016</option>
+              <option >2015</option>
+              <option >2014</option>
+              <option >2013</option>
+              <option >2012</option>
+              <option >2011</option>
+              <option >2010</option>
+              <option >2009</option>
+              <option >2008</option>
+              <option >2007</option>
+              <option >2006</option>
+              <option >2005</option>
+              <option >2004</option>
+              <option >2003</option>
+              <option >2002</option>
+              <option >2001</option>
+              <option >2000</option>
+              <option >1999</option>
+              <option >1998</option>
+              <option >1997</option>
+              <option >1996</option>
+            </select>
+          </div>
+        </div>
+        <p id="historyStatus" class="status" role="status">
+          Consultando o histórico…
+        </p>
+        <p id="partial" class="small" role="status"></p>
+        <div class="charts">
+          <article>
+            <h3>Temperatura média</h3>
+            <p class="muted">Média das temperaturas diárias · °C</p>
+            <div id="tempChart" class="chart"></div>
+          </article>
+          <article>
+            <h3>Chuva acumulada</h3>
+            <p class="muted">Soma da precipitação de cada mês · mm</p>
+            <div id="rainChart" class="chart"></div>
+          </article>
+        </div>
+        <div class="legend">
+          <span><i class="selected"></i> Ano selecionado</span
+          ><span><i class="baseline"></i> Média de 1996–2025</span>
+        </div>
+        <details>
+          <summary>Consultar os valores dos gráficos</summary>
+          <div class="tablewrap">
+            <table>
+              <caption id="tableCaption">
+                Valores mensais
+              </caption>
+              <thead>
+                <tr>
+                  <th>Mês</th>
+                  <th>Temperatura do ano (°C)</th>
+                  <th>Média do período (°C)</th>
+                  <th>Chuva do ano (mm)</th>
+                  <th>Média do período (mm)</th>
+                </tr>
+              </thead>
+              <tbody id="values"></tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+      <section class="analysis">
+        <div>
+          <p class="eyebrow">03 / LEITURA DOS DADOS</p>
+          <h2>O que os números mostram</h2>
+          <p class="muted">
+            Resumos automáticos calculados a partir do histórico.
+          </p>
+        </div>
+        <div id="insights" class="insights">
+          <p>Os resumos aparecem quando o histórico estiver disponível.</p>
+        </div>
+        <p class="small">
+          Padrões históricos não são previsões para o ano seguinte. Os resumos
+          usam regras e cálculos, sem IA generativa ou recomendações de manejo.
+        </p>
+      </section>
+      <section class="analysis" aria-labelledby="aiTitle">
+        <p class="eyebrow">04 / INTELIGÊNCIA ARTIFICIAL</p>
+        <h2 id="aiTitle">Estimativa mensal e explicação</h2>
+        <p>Modelo Random Forest treinado com o histórico regional. A estimativa é experimental e tem horizonte de um mês.</p>
+        <p id="mlStatus" role="status">Carregando o histórico para estimar…</p>
+        <button id="explainAI" type="button" disabled>Explicar com Gemini</button>
+        <p id="geminiStatus" role="status"></p>
+        <div id="geminiAnswer" style="white-space:pre-wrap"></div>
+        <p class="small">A avaliação mede erro de temperatura frente ao ERA5. Decisões de plantio exigem também solo, cultura e zoneamento agrícola.</p>
+      </section>
+      <details class="method">
+        <summary>Fontes e método de cálculo</summary>
+        <p>
+          A previsão é fornecida pela Open-Meteo. O histórico utiliza o modelo
+          ERA5, uma reanálise que combina observações e modelagem; não
+          representa uma estação instalada na propriedade. A consulta usa um
+          ponto de referência de cada cidade.
+        </p>
+        <p>
+          Para cada mês completo, calculamos a média das temperaturas médias
+          diárias e a soma das precipitações diárias. A referência é a média
+          desses resultados mensais nos 30 anos de 1996 a 2025. O ano de 2026
+          não altera a referência. Cada média exige 30 meses completos correspondentes.
+          Este é um período de referência móvel de 30 anos; a normal padrão da OMM
+          usa atualmente o intervalo 1991–2020.
+        </p>
+        <p>
+          O ano de 2026 é consultado até o último dia encerrado, respeitando a
+          disponibilidade da fonte. O ERA5 normalmente tem atraso de alguns
+          dias; o último dia válido é mostrado na interface. Meses incompletos
+          aparecem em um resumo separado, sem projeção para os dias restantes. A
+          comparação de precipitação usa exatamente os mesmos meses completos
+          nos dois períodos. As informações são consultadas ao abrir a
+          localidade. O botão Atualizar dados refaz as consultas. Não
+          armazenamos dados pessoais.
+        </p>
+        <p>
+          <a
+            href="https://open-meteo.com/en/docs"
+            target="_blank"
+            rel="noopener"
+            >Documentação da previsão ↗</a
+          >
+          ·
+          <a
+            href="https://open-meteo.com/en/docs/historical-weather-api"
+            target="_blank"
+            rel="noopener"
+            >Documentação histórica ↗</a
+          >
+        </p>
+      </details>
+    </main>
+    <footer>
+      <strong>AgroClima</strong
+      ><span
+        >Protótipo acadêmico · Dados:
+        <a href="https://open-meteo.com/" target="_blank" rel="noopener"
+          >Open-Meteo</a
+        >
+        / Copernicus ERA5 · CC BY 4.0</span
+      >
+    </footer>
+  </body>
+</html>

@@ -5,6 +5,5 @@ results.json reproduziu integralmente results_original.json.
 Oito testes automatizados passaram; nenhum falhou.
 As 180 estimativas JavaScript coincidiram com as saídas Python dentro da tolerância de 1e-9 °C.
 Análise por estação recalculada a partir de predictions.csv.
-Comentários removidos dos arquivos de código.
 Integração remota Gemini não validada.
 Nenhum deploy realizado.
